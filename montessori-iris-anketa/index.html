@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montessori IRIS Trutnov – krátká anketa pro rodiče</title>
+<meta name="description" content="Pomozte nám s krátkou anketou pro rodiče budoucích prvňáčků. Montessori program při ZŠ Trutnov 3, Náchodská 18.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f3a68;--ink:#16294d;--cream:#f7f0e3;--sage:#8fa58a;--wood:#c89b6d;--pink:#e8b4b0;--mus:#f2b544;--coral:#ef7b5f;--teal:#3fa7a0;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--cream);font-family:Nunito,system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+body{overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;display:block}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .18 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+header{position:fixed;top:0;left:0;right:0;z-index:5;background:linear-gradient(rgba(247,240,227,.92),rgba(247,240,227,.0));display:flex;align-items:center;justify-content:space-between;padding:14px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:700;color:var(--navy);text-decoration:none;font-size:17px}
+.brand svg{width:38px;height:38px}
+.prog{flex:1;max-width:420px;margin:0 18px;height:10px;border-radius:99px;background:rgba(31,58,104,.12);overflow:hidden;opacity:0;transition:opacity .4s}
+.prog.on{opacity:1}
+.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--mus),var(--coral));transition:width .6s cubic-bezier(.3,1,.4,1)}
+.step-n{font-weight:900;color:var(--navy);font-size:14px;min-width:54px;text-align:right;opacity:0;transition:opacity .4s}
+.step-n.on{opacity:.75}
+main{position:relative;z-index:3;min-height:100svh;display:grid;place-items:center;padding:90px 18px 40px}
+.screen{width:min(760px,100%);display:none}
+.screen.on{display:block;animation:in .7s cubic-bezier(.2,.9,.3,1) both}
+.screen.out{display:block;animation:out .35s ease forwards}
+@keyframes in{from{opacity:0;transform:translateY(34px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes out{to{opacity:0;transform:translateY(-24px) scale(.98)}}
+.panel{background:rgba(255,251,244,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:32px;padding:clamp(24px,4vw,46px);box-shadow:0 30px 80px rgba(31,58,104,.16),0 0 0 1px rgba(255,255,255,.7) inset}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:currentColor}
+h1,h2{font-family:Fraunces,Georgia,serif;color:var(--navy);line-height:1.08;font-weight:700}
+h1{font-size:clamp(34px,6vw,58px)}
+h2{font-size:clamp(26px,4.2vw,40px);margin-bottom:6px}
+.sub{font-size:clamp(15px,2vw,18px);color:#4b5260;line-height:1.55;margin-top:10px}
+.hint{font-size:14px;color:#6b7280;font-weight:700;margin-top:4px}
+/* intro */
+.intro{text-align:center}
+.emb{width:min(200px,46vw);margin:0 auto 14px;display:block;overflow:visible}
+.emb .d{fill:none;stroke:var(--navy);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw 1.6s .2s ease forwards}
+.emb .f{fill:var(--navy);opacity:0;animation:fade .8s 1.1s forwards}
+.emb .lf{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.3,1.7,.5,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.vals{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 26px}
+.val{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;font-weight:900;font-size:14px;color:#fff}
+.val:nth-child(1){background:var(--teal)}.val:nth-child(2){background:var(--coral)}.val:nth-child(3){background:var(--navy)}.val:nth-child(4){background:var(--mus);color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 26px;text-align:left}
+.fact{background:#fff;border-radius:18px;padding:14px;font-weight:800;font-size:13.5px;line-height:1.35;color:#3e4656;box-shadow:0 6px 18px rgba(31,58,104,.07)}
+.fact b{display:block;font-family:Fraunces,serif;font-size:22px;color:var(--navy);margin-bottom:2px}
+@media(max-width:620px){.facts{grid-template-columns:1fr}}
+.meta{font-size:13px;color:#6b7280;font-weight:700;margin-top:14px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:18px;padding:16px 34px;border-radius:99px;background:var(--coral);color:#fff;box-shadow:0 7px 0 #c8583f,0 14px 30px rgba(239,123,95,.35);transition:transform .15s,box-shadow .15s,opacity .3s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(5px);box-shadow:0 2px 0 #c8583f}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.navy{background:var(--navy);box-shadow:0 7px 0 #142a4f,0 14px 30px rgba(31,58,104,.3)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:10px}
+.back{border:0;background:none;font:inherit;font-weight:900;color:var(--navy);opacity:.6;cursor:pointer;padding:10px}
+.back:hover{opacity:1}
+/* options */
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:22px}
+.opt{position:relative;border:0;cursor:pointer;font:inherit;text-align:left;background:#fff;border-radius:20px;padding:16px 16px 16px 16px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:16px;color:var(--ink);box-shadow:0 0 0 2px #eee3d0 inset,0 6px 16px rgba(31,58,104,.06);transition:transform .2s,box-shadow .2s,background .2s}
+.opt:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--c,#3fa7a0) inset,0 12px 24px rgba(31,58,104,.12)}
+.opt .ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--c,#3fa7a0)}
+.opt .ico svg{width:26px;height:26px}
+.opt.sel{background:var(--c,#3fa7a0);color:#fff;box-shadow:0 0 0 2px var(--c) inset,0 12px 26px rgba(31,58,104,.18);transform:translateY(-2px)}
+.opt.sel .ico{background:rgba(255,255,255,.25)}
+.opt.sel::after{content:"✓";position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font-weight:900;font-size:14px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.opts.big{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.opts.big .opt{flex-direction:column;justify-content:center;text-align:center;padding:22px 12px;font-size:18px;min-height:140px}
+.opts.big .ico{width:58px;height:58px;border-radius:18px}.opts.big .ico svg{width:34px;height:34px}
+.other{margin-top:12px;display:none}
+.other.on{display:block}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;font-weight:700;font-size:16px;padding:14px 16px;border-radius:16px;border:2px solid #eee3d0;background:#fff;color:var(--ink);transition:border-color .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--teal)}
+/* slider */
+.scale{margin-top:30px}
+.scale input{width:100%;-webkit-appearance:none;appearance:none;height:14px;border-radius:99px;background:linear-gradient(90deg,#d9e6ef,var(--teal),var(--mus),var(--coral));outline:none}
+.scale input::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;border-radius:50%;background:#fff;border:6px solid var(--navy);box-shadow:0 6px 16px rgba(0,0,0,.2);cursor:grab}
+.scale input::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#fff;border:6px solid var(--navy);cursor:grab}
+.scale .lbl{display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:#6b7280;margin-top:10px}
+.scale .val-out{text-align:center;font-family:Fraunces,serif;font-size:30px;color:var(--navy);margin-bottom:14px;min-height:40px}
+/* did you know */
+.dyk{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center}
+.dyk .bubble{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-size:54px;color:#fff}
+@media(max-width:560px){.dyk{grid-template-columns:1fr;text-align:center}.dyk .bubble{margin:0 auto}}
+.myth{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.myth div{border-radius:18px;padding:14px;font-weight:800;font-size:14.5px;line-height:1.4}
+.myth .m{background:#fbe3dc;color:#9a4a35}.myth .s{background:#e3efe0;color:#3f5f3a}
+.myth small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+@media(max-width:560px){.myth{grid-template-columns:1fr}}
+/* contact */
+.form{display:grid;gap:12px;margin-top:20px}
+.form label{font-weight:900;font-size:13px;color:var(--navy);display:grid;gap:6px}
+.chk{display:flex!important;grid-template-columns:none!important;gap:10px;align-items:flex-start;font-weight:700!important;color:#4b5260!important;font-size:13.5px!important;line-height:1.4;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin-top:1px}
+.err{color:#c8583f;font-weight:800;font-size:13px;min-height:18px}
+/* thanks */
+.thanks{text-align:center}
+.thanks .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.link{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:99px;font-weight:900;text-decoration:none;color:var(--navy);background:#fff;box-shadow:0 0 0 2px var(--navy) inset}
+.invite{margin-top:22px;background:var(--navy);color:#fff;border-radius:24px;padding:20px;text-align:left}
+.invite h3{font-family:Fraunces,serif;font-size:22px;color:var(--mus);margin-bottom:6px}
+.invite p{color:#dbe3f1;font-weight:700;line-height:1.5;font-size:15px}
+@media(max-width:560px){.btn{font-size:16px;padding:14px 22px}.nav .back{padding:6px}header{background:rgba(247,240,227,.94);padding:10px 14px}}
+footer{position:relative;z-index:3;text-align:center;font-size:12px;color:#6b7280;font-weight:700;padding:0 16px 22px}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="grain"></div>
+<header>
+  <a class="brand" href="https://montessori-iris-trutnov.vercel.app" target="_blank" rel="noopener" aria-label="Montessori IRIS Trutnov">
+    <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="128" fill="none" stroke="#1f3a68" stroke-width="12"/><circle cx="122" cy="96" r="18" fill="#1f3a68"/><path d="M106 119h32l3 44 16 8 14 2-2 8-18-2-12-4-3 72h-12l-3-56-3 56h-12l-2-70z" fill="#1f3a68"/><circle cx="190" cy="140" r="14" fill="#1f3a68"/><path d="M177 157h26l2 36v44h-10l-2-34-3 34h-10l-1-46-5 3-6-4z" fill="#1f3a68"/></svg>
+    <span>IRIS Trutnov</span>
+  </a>
+  <div class="prog" id="prog"><i id="progBar"></i></div>
+  <div class="step-n" id="stepN"></div>
+</header>
+<main id="main"></main>
+<footer>Montessori program při ZŠ Trutnov 3, Náchodská 18 · <a href="mailto:montessorizsnachodska@gmail.com" style="color:inherit">montessorizsnachodska@gmail.com</a></footer>
+
+<script>
+/* ========= NASTAVENÍ ========= */
+// Sem se později vloží adresa Google Apps Script web app (napojení na Google Sheets).
+const SHEETS_URL = '';
+
+/* ========= ikony ========= */
+const I={
+ baby:'<circle cx="12" cy="8" r="4" fill="#fff"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7z" fill="#fff"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3" fill="#fff"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#fff" opacity=".6"/><circle cx="8" cy="15" r="1.6" fill="currentColor"/>',
+ heart:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="#fff"/>',
+ sprout:'<path d="M12 21v-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M12 12c-5 0-7-3-7-7 4 0 7 2 7 7zM12 14c4 0 6-2 6-6-3 0-6 2-6 6z" fill="#fff"/>',
+ users:'<circle cx="8" cy="9" r="3.2" fill="#fff"/><circle cx="16.5" cy="9.5" r="2.6" fill="#fff" opacity=".8"/><path d="M2 20c0-3.5 2.8-6 6-6s6 2.5 6 6zM13 20c.3-2.6 1.8-4.5 4-4.5 2.6 0 5 2 5 4.5z" fill="#fff"/>',
+ grad:'<path d="M12 4 1 9l11 5 9-4v6h2V9z" fill="#fff"/><path d="M6 13v4c2 2 10 2 12 0v-4l-6 3z" fill="#fff" opacity=".7"/>',
+ tree:'<circle cx="12" cy="9" r="6" fill="#fff"/><rect x="11" y="13" width="2.4" height="8" rx="1" fill="#fff"/>',
+ home:'<path d="M3 11 12 4l9 7v10H3z" fill="#fff"/><rect x="10" y="14" width="4" height="7" fill="currentColor"/>',
+ q:'<circle cx="12" cy="12" r="9" fill="#fff"/><text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="900" fill="currentColor">?</text>',
+ ear:'<path d="M15 3a7 7 0 0 0-7 7c0 3 3 4 3 7a3 3 0 0 0 6 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+ book:'<path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1zM12 6c3-2 7-2 9-1v14c-2-1-6-1-9 1z" fill="#fff"/>',
+ star:'<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="#fff"/>',
+ blocks:'<rect x="3" y="13" width="8" height="8" rx="1.5" fill="#fff"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="#fff" opacity=".8"/><rect x="8" y="4" width="8" height="8" rx="1.5" fill="#fff" opacity=".9"/>',
+ brush:'<path d="M19 3 9 13l2 2L21 5z" fill="#fff"/><path d="M8 14c-3 0-4 2-4 4 0 1-1 2-2 2 4 1 8 0 8-4z" fill="#fff" opacity=".8"/>',
+ leaf:'<path d="M4 20C4 9 11 4 20 4c0 9-5 16-16 16z" fill="#fff"/><path d="M4 20 14 10" stroke="currentColor" stroke-width="1.6"/>',
+ run:'<circle cx="14" cy="4.5" r="2.4" fill="#fff"/><path d="m9 21 3-7 3 3v5M7 11l4-3 4 2 3 3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z" fill="#fff"/>',
+ door:'<rect x="5" y="3" width="14" height="18" rx="2" fill="#fff"/><circle cx="15" cy="12" r="1.4" fill="currentColor"/>',
+ yes:'<path d="m5 12 5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ later:'<circle cx="12" cy="12" r="9" fill="#fff"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ pencil:'<path d="M4 20l1-5L16 4l4 4L9 19z" fill="#fff"/>',
+ worry:'<circle cx="12" cy="12" r="9" fill="#fff"/><path d="M8 16c2-2 6-2 8 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/>'
+};
+const C=['#3fa7a0','#ef7b5f','#1f3a68','#f2b544','#8fa58a','#e8b4b0','#c89b6d'];
+
+/* ========= obsah ankety ========= */
+const STEPS=[
+ {type:'intro'},
+ {id:'vek',type:'single',big:true,q:'Kolik let je vašemu dítěti?',opts:[['3–4 roky','baby'],['5 let','baby'],['6 let','baby'],['7 a více','baby']]},
+ {id:'zapis',type:'single',q:'Kdy plánujete zápis do 1. třídy?',opts:[['Letos','cal'],['Příští rok','cal'],['Později','cal'],['Ještě nevím','q']]},
+ {id:'priority',type:'multi',q:'Co je pro vás u školy nejdůležitější?',hint:'Můžete vybrat víc možností.',opts:[['Individuální přístup','heart'],['Samostatnost dítěte','sprout'],['Malé třídy','users'],['Atmosféra a vztahy','chat'],['Příprava na další školu','grad'],['Pobyt venku','tree'],['Blízkost domova','home']]},
+ {type:'dyk',n:'1',color:'#3fa7a0',t:'Věděli jste?',p:'Montessori IRIS je součástí <b>veřejné základní školy</b>. Žádné školné, stejný vzdělávací program jako ostatní třídy, jen jiná cesta k němu.'},
+ {id:'montessori',type:'single',q:'Co víte o Montessori?',opts:[['Zatím nic','q'],['Něco jsem slyšel/a','ear'],['Znám dobře','book'],['Máme zkušenost ze školky','star']]},
+ {id:'objevuje',type:'multi',q:'Jak vaše dítě nejraději objevuje svět?',hint:'Klidně víc odpovědí, známe to 🙂',opts:[['Staví a tvoří','blocks'],['Kreslí a maluje','brush'],['V přírodě','leaf'],['V pohybu','run'],['S knížkou','book'],['Věčným „proč?“','q']]},
+ {type:'myth'},
+ {id:'obavy',type:'multi',other:true,q:'Čeho se při nástupu do školy nejvíc obáváte?',hint:'Pomůže nám to připravit lepší ukázkovou hodinu.',opts:[['Zvládne to?','worry'],['Známky a stres','grad'],['Velký kolektiv','users'],['Ztráta chuti učit se','sprout'],['Nic, těšíme se','heart'],['Něco jiného…','pencil']]},
+ {id:'znamky',type:'scale',q:'Jak důležité je pro vás hodnocení bez známek?',min:'Vůbec',max:'Velmi',labels:['Vůbec ne','Spíš ne','Nevím','Spíš ano','Velmi důležité']},
+ {type:'dyk',n:'2',color:'#ef7b5f',t:'Věděli jste?',p:'Ve třídách se potkávají <b>různé věkové skupiny</b>. Starší čtou mladším, mladší se učí od starších. A na celotýdnech děti chystají třeba módní přehlídku nebo 3D tisk.'},
+ {id:'pomoc',type:'multi',q:'Co by vám nejvíc pomohlo při rozhodování?',opts:[['Ukázková hodina','star'],['Osobní konzultace','chat'],['Den otevřených dveří','door'],['Setkání s rodiči','users']]},
+ {id:'pozvanka',type:'single',big:true,q:'Chcete pozvánku na ukázkovou hodinu a konzultaci zdarma?',opts:[['Ano, rád/a přijdu','yes'],['Zatím ne','later']]},
+ {type:'contact'},
+ {type:'thanks'}];
+const QCOUNT=STEPS.filter(s=>s.q).length+1; // + kontakt
+const ans={};let cur=0;
+const main=document.getElementById('main');
+
+/* ========= render ========= */
+const LOGO=`<svg class="emb" viewBox="0 0 300 300" aria-hidden="true"><circle class="d" cx="150" cy="150" r="118" style="--l:742"/><g id="lv"></g><circle class="f" cx="122" cy="96" r="17"/><path class="f" d="M106 119h32l3 44 16 8 14 2-2 8-18-2-12-4-3 72h-12l-3-56-3 56h-12l-2-70z"/><circle class="f" cx="190" cy="140" r="13"/><path class="f" d="M177 157h26l2 36v44h-10l-2-34-3 34h-10l-1-46-5 3-6-4z"/><path class="d" d="M90 240c40-10 70-6 90-14s20-18 40-22 20-2 26 0" style="--l:200;stroke-width:1.8;stroke-dasharray:4 5"/></svg>`;
+function leaves(){let h='';[1,-1].forEach(s=>{for(let k=0;k<10;k++){const d=105+k*12,a=(s>0?d:180-d)*Math.PI/180,x=150+Math.cos(a)*134,y=150+Math.sin(a)*134,r=(s>0?d:180-d)+90+(s>0?-35:35);h+=`<ellipse class="lf" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="12" ry="5" fill="${C[k%5]}" transform="rotate(${r.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" style="animation-delay:${(.6+k*.05).toFixed(2)}s"/>`}});return h}
+function optBtn(o,i,sel){const c=C[i%C.length];return `<button class="opt ${sel?'sel':''}" style="--c:${c}" data-v="${o[0]}"><span class="ico" style="color:${c}"><svg viewBox="0 0 24 24">${I[o[1]]||I.q}</svg></span><span>${o[0]}</span></button>`}
+function render(dir=1){
+  const s=STEPS[cur];const qIdx=STEPS.slice(0,cur+1).filter(x=>x.q||x.type==='contact').length;
+  document.getElementById('prog').classList.toggle('on',cur>0&&s.type!=='thanks');document.getElementById('stepN').classList.toggle('on',!!(s.q||s.type==='contact'));
+  document.getElementById('progBar').style.width=(s.type==='thanks'?100:Math.round((cur)/(STEPS.length-1)*100))+'%';
+  document.getElementById('stepN').textContent=(s.q||s.type==='contact')?`${qIdx} / ${QCOUNT}`:'';
+  let h='';
+  if(s.type==='intro')h=`<div class="panel intro">${LOGO}<span class="eyebrow">Krátká anketa pro rodiče · 2 minuty</span>
+    <h1>Jaká škola by sedla<br>právě vašemu dítěti?</h1>
+    <p class="sub">Jsme <b>Montessori IRIS</b>, program při ZŠ Trutnov 3, Náchodská 18. Děti u nás rostou vlastním tempem a učí se samostatnosti, spolupráci a zodpovědnosti. Pomozte nám s pár otázkami, ať víme, co rodiče budoucích prvňáčků opravdu zajímá.</p>
+    <div class="vals"><span class="val">🌱 Samostatnost</span><span class="val">⏱ Vlastní tempo</span><span class="val">🤝 Spolupráce</span><span class="val">✨ Objevování</span></div>
+    <div class="facts"><div class="fact"><b>0 Kč</b>veřejná škola bez školného</div><div class="fact"><b>1.S – 3.S</b>věkově smíšené třídy až do 15 let</div><div class="fact"><b>Průvodce</b>učitel, který vede, ne jen vykládá</div></div>
+    <button class="btn" data-go="next">Začít anketu →</button><p class="meta">9 otázek · odpovědi jsou anonymní, kontakt jen pokud chcete</p></div>`;
+  else if(s.type==='single'||s.type==='multi'){const v=ans[s.id]||(s.type==='multi'?[]:null);
+    h=`<div class="panel"><span class="eyebrow">Otázka ${qIdx}</span><h2>${s.q}</h2>${s.hint?`<p class="hint">${s.hint}</p>`:''}
+    <div class="opts ${s.big?'big':''}">${s.opts.map((o,i)=>optBtn(o,i,s.type==='multi'?v.includes(o[0]):v===o[0])).join('')}</div>
+    ${s.other?`<div class="other ${v.includes('Něco jiného…')?'on':''}"><input type="text" id="otherIn" placeholder="Napište, co vás trápí…" value="${(ans[s.id+'_jine']||'').replace(/"/g,'&quot;')}"></div>`:''}
+    <div class="nav"><button class="back" data-go="prev">← Zpět</button>${s.type==='multi'?`<button class="btn navy" data-go="next" ${v.length?'':'disabled'}>Pokračovat →</button>`:''}</div></div>`}
+  else if(s.type==='scale'){const v=ans[s.id]??3;h=`<div class="panel"><span class="eyebrow">Otázka ${qIdx}</span><h2>${s.q}</h2>
+    <div class="scale"><div class="val-out" id="sv">${s.labels[v-1]}</div><input type="range" min="1" max="5" step="1" value="${v}" id="rng"><div class="lbl"><span>${s.min}</span><span>${s.max}</span></div></div>
+    <div class="nav"><button class="back" data-go="prev">← Zpět</button><button class="btn navy" data-go="next">Pokračovat →</button></div></div>`}
+  else if(s.type==='dyk')h=`<div class="panel"><div class="dyk"><div class="bubble" style="background:${s.color}">!</div><div><span class="eyebrow" style="color:${s.color}">${s.t}</span><p class="sub" style="font-size:clamp(17px,2.3vw,21px);color:var(--ink);margin:0">${s.p}</p></div></div>
+    <div class="nav"><button class="back" data-go="prev">← Zpět</button><button class="btn navy" data-go="next">Rozumím, dál →</button></div></div>`;
+  else if(s.type==='myth')h=`<div class="panel"><span class="eyebrow" style="color:var(--coral)">Montessori mýtus</span><h2>„Učitel jen přihlíží a děti si dělají, co chtějí.“</h2>
+    <div class="myth"><div class="m"><small>Mýtus</small>Učitel sedí stranou a do ničeho nezasahuje.</div><div class="s"><small>Skutečnost</small>Průvodce připravuje prostředí, pozoruje, představuje nové věci a pomáhá, když je potřeba. <b>Svoboda neznamená bez dozoru.</b></div></div>
+    <div class="nav"><button class="back" data-go="prev">← Zpět</button><button class="btn navy" data-go="next">Zajímavé, dál →</button></div></div>`;
+  else if(s.type==='contact'){const wants=ans.pozvanka==='Ano, rád/a přijdu';h=`<div class="panel"><span class="eyebrow">Poslední krok</span><h2>${wants?'Kam vám pošleme pozvánku?':'Chcete dostávat novinky ze školy?'}</h2>
+    <p class="sub">${wants?'Ozveme se s termínem ukázkové hodiny a konzultace. Zdarma a nezávazně.':'Kontakt je nepovinný. Můžete anketu odeslat i bez něj.'}</p>
+    <div class="form"><label>E-mail${wants?'':' (nepovinný)'}<input type="email" id="em" value="${ans.email||''}" placeholder="vas@email.cz" autocomplete="email"></label>
+    <label>Jméno (nepovinné)<input type="text" id="nm" value="${ans.jmeno||''}" placeholder="Jana Nováková" autocomplete="name"></label>
+    <label class="chk"><input type="checkbox" id="gdpr" ${ans.gdpr?'checked':''}> Souhlasím se zpracováním kontaktních údajů za účelem odpovědi a zaslání pozvánky. Údaje nepředáme třetím stranám a na požádání je smažeme.</label>
+    <div class="err" id="err"></div></div>
+    <div class="nav"><button class="back" data-go="prev">← Zpět</button><button class="btn" id="send">Odeslat anketu ✓</button></div></div>`}
+  else if(s.type==='thanks')h=`<div class="panel thanks">${LOGO}<h1>Děkujeme!</h1><p class="sub">Vaše odpovědi nám moc pomohou připravit pro budoucí prvňáčky to nejlepší.</p>
+    ${ans.pozvanka==='Ano, rád/a přijdu'&&ans.email?`<div class="invite"><h3>Pozvánka je na cestě ✉</h3><p>Ozveme se vám na <b>${ans.email}</b> s termínem ukázkové hodiny. Zatímco si vaše dítě vyzkouší opravdovou Montessori třídu, vy si s průvodcem v klidu promluvíte o tom, jak se u nás učí.</p></div>`:`<div class="invite"><h3>Přijďte se podívat</h3><p>Ukázková hodina a konzultace jsou zdarma a nezávazné. Stačí napsat na montessorizsnachodska@gmail.com.</p></div>`}
+    <div class="row"><a class="link" href="https://montessori-iris-trutnov.vercel.app" target="_blank" rel="noopener">Web školy ↗</a><a class="link" href="https://www.facebook.com/search/top?q=Montessori%20IRIS%20Trutnov" target="_blank" rel="noopener">Facebook ↗</a></div></div>`;
+  main.innerHTML=`<section class="screen on">${h}</section>`;
+  const lv=main.querySelector('#lv');if(lv)lv.innerHTML=leaves();
+  bind(s);bgTheme(cur);window.scrollTo({top:0,behavior:'smooth'})}
+function go(d){const sec=main.querySelector('.screen');if(sec){sec.classList.add('out')}setTimeout(()=>{cur=Math.max(0,Math.min(STEPS.length-1,cur+d));render(d)},260)}
+function bind(s){
+  main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='next'&&s.other){ans[s.id+'_jine']=(document.getElementById('otherIn')||{}).value||''}go(b.dataset.go==='next'?1:-1)});
+  main.querySelectorAll('.opt').forEach(b=>b.onclick=e=>{const v=b.dataset.v;burst(e.clientX,e.clientY,getComputedStyle(b).getPropertyValue('--c'));
+    if(s.type==='single'){ans[s.id]=v;main.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));setTimeout(()=>go(1),420)}
+    else{const a=ans[s.id]||[];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);ans[s.id]=a;b.classList.toggle('sel');main.querySelector('[data-go=next]').disabled=!a.length;
+      if(s.other){const o=main.querySelector('.other');o.classList.toggle('on',a.includes('Něco jiného…'));if(a.includes('Něco jiného…'))setTimeout(()=>document.getElementById('otherIn').focus(),50)}}});
+  const r=document.getElementById('rng');if(r){ans[s.id]=+r.value;r.oninput=()=>{ans[s.id]=+r.value;document.getElementById('sv').textContent=s.labels[r.value-1];const b=r.getBoundingClientRect();burst(b.left+b.width*(r.value-1)/4,b.top,C[r.value%C.length],8)}}
+  const send=document.getElementById('send');if(send)send.onclick=submit;
+}
+async function submit(){const em=document.getElementById('em').value.trim(),nm=document.getElementById('nm').value.trim(),gd=document.getElementById('gdpr').checked,err=document.getElementById('err');
+  const wants=ans.pozvanka==='Ano, rád/a přijdu';
+  if(wants&&!em){err.textContent='Pro zaslání pozvánky prosím vyplňte e-mail.';return}
+  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Zkontrolujte prosím e-mail.';return}
+  if(em&&!gd){err.textContent='Pro uložení kontaktu potřebujeme váš souhlas.';return}
+  ans.email=em;ans.jmeno=nm;ans.gdpr=gd;
+  const row={cas:new Date().toISOString(),vek:ans.vek||'',zapis:ans.zapis||'',priority:(ans.priority||[]).join(', '),montessori:ans.montessori||'',objevuje:(ans.objevuje||[]).join(', '),obavy:(ans.obavy||[]).join(', '),obavy_jine:ans.obavy_jine||'',znamky:ans.znamky||'',pomoc:(ans.pomoc||[]).join(', '),pozvanka:ans.pozvanka||'',email:em,jmeno:nm,souhlas:gd?'ano':'ne'};
+  const btn=document.getElementById('send');btn.disabled=true;btn.textContent='Odesílám…';
+  try{if(SHEETS_URL){await fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row)})}else{console.log('ANKETA (ukázka, neodesláno):',row)}}catch(e){console.warn(e)}
+  bigBurst();go(1)}
+
+/* ========= interaktivní pozadí ========= */
+const cv=document.getElementById('bg'),g=cv.getContext('2d');let W,H,DPR;
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';g.setTransform(DPR,0,0,DPR,0,0)}
+size();addEventListener('resize',size);
+const TYPES=['circle','half','ring','leaf','star','tri','squig','dots','flower','pill'];
+const SH=[];for(let i=0;i<34;i++)SH.push({t:TYPES[i%TYPES.length],x:Math.random(),y:Math.random(),s:.5+Math.random()*1.1,r:Math.random()*6.3,vr:(Math.random()-.5)*.004,c:C[i%C.length],tx:0,ty:0,ox:0,oy:0,ph:Math.random()*6.3,z:.4+Math.random()*.9});
+let PX=-999,PY=-999,tiltX=0,tiltY=0;
+addEventListener('pointermove',e=>{PX=e.clientX;PY=e.clientY});addEventListener('pointerleave',()=>{PX=PY=-999});
+addEventListener('deviceorientation',e=>{if(e.gamma!=null){tiltX=Math.max(-1,Math.min(1,e.gamma/30));tiltY=Math.max(-1,Math.min(1,(e.beta-40)/30))}});
+function bgTheme(i){SH.forEach((s,k)=>{s.c=C[(k+i*2)%C.length];s.tx=(Math.sin(k*1.7+i*.9)*.5+.5);s.ty=(Math.cos(k*2.3+i*1.3)*.5+.5);
+  // keep center clear-ish
+  if(Math.abs(s.tx-.5)<.28&&Math.abs(s.ty-.5)<.3){s.tx=s.tx<.5?s.tx-.25:s.tx+.25}})}
+bgTheme(0);SH.forEach(s=>{s.x=s.tx;s.y=s.ty});
+function shape(t,s){g.beginPath();switch(t){
+ case'circle':g.arc(0,0,26,0,7);g.fill();break;
+ case'half':g.arc(0,0,30,Math.PI,0);g.closePath();g.fill();break;
+ case'ring':g.lineWidth=10;g.arc(0,0,22,0,7);g.stroke();break;
+ case'leaf':g.moveTo(-32,0);g.quadraticCurveTo(0,-28,32,0);g.quadraticCurveTo(0,28,-32,0);g.fill();break;
+ case'star':for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?12:28;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();break;
+ case'tri':g.moveTo(0,-28);g.lineTo(26,20);g.lineTo(-26,20);g.closePath();g.fill();break;
+ case'squig':g.lineWidth=8;g.lineCap='round';g.moveTo(-36,0);for(let i=0;i<4;i++)g.quadraticCurveTo(-36+i*18+9,i%2?-14:14,-36+(i+1)*18,0);g.stroke();break;
+ case'dots':for(let i=0;i<3;i++)for(let j=0;j<3;j++){g.moveTo(-18+i*18+5,-18+j*18);g.arc(-18+i*18,-18+j*18,5,0,7)}g.fill();break;
+ case'flower':for(let i=0;i<6;i++){g.save();g.rotate(i*Math.PI/3);g.beginPath();g.ellipse(0,-15,10,15,0,0,7);g.fill();g.restore()}g.fillStyle='#f7f0e3';g.beginPath();g.arc(0,0,8,0,7);g.fill();break;
+ case'pill':g.roundRect?g.roundRect(-34,-12,68,24,12):g.rect(-34,-12,68,24);g.fill();break}}
+const P=[];
+function burst(x,y,c,n=16){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=2+Math.random()*5;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:Math.random()*6,vr:(Math.random()-.5)*.3,s:.15+Math.random()*.25,t:TYPES[i%TYPES.length],c:(c||'').trim()||C[i%C.length],life:1})}}
+function bigBurst(){for(let k=0;k<5;k++)setTimeout(()=>burst(W*(.2+.15*k),H*.55,null,26),k*120)}
+const cols=new Map();function mix(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);const r=Math.round(((A>>16)&255)*(1-t)+((B>>16)&255)*t),gg=Math.round(((A>>8)&255)*(1-t)+((B>>8)&255)*t),bl=Math.round((A&255)*(1-t)+(B&255)*t);return'#'+((1<<24)+(r<<16)+(gg<<8)+bl).toString(16).slice(1)}
+let tm=0;(function loop(){tm+=.016;g.clearRect(0,0,W,H);
+  SH.forEach((s,k)=>{s.x+=(s.tx-s.x)*.025;s.y+=(s.ty-s.y)*.025;let x=s.x*W+Math.sin(tm*.5+s.ph)*14+tiltX*30*s.z,y=s.y*H+Math.cos(tm*.4+s.ph)*12+tiltY*30*s.z;
+    const dx=x-PX,dy=y-PY,d=Math.hypot(dx,dy),R=170;if(d<R&&d>0){const f=(1-d/R)*70;s.ox+=(dx/d*f-s.ox)*.15;s.oy+=(dy/d*f-s.oy)*.15;s.vr+=.0015*(dx>0?1:-1)}else{s.ox*=.92;s.oy*=.92}
+    s.vr*=.98;s.r+=s.vr+.002;s.cc=s.cc?mix(s.cc,s.c,.05):s.c;
+    g.save();g.globalAlpha=.85;g.translate(x+s.ox,y+s.oy);g.rotate(s.r);g.scale(s.s*1.4,s.s*1.4);g.fillStyle=g.strokeStyle=s.cc;shape(s.t);g.restore()});
+  for(let i=P.length-1;i>=0;i--){const p=P[i];p.vy+=.18;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life-=.018;if(p.life<=0){P.splice(i,1);continue}g.save();g.globalAlpha=Math.min(1,p.life*1.5);g.translate(p.x,p.y);g.rotate(p.r);g.scale(p.s,p.s);g.fillStyle=g.strokeStyle=p.c;shape(p.t);g.restore()}
+  requestAnimationFrame(loop)})();
+render();
+</script>
+</body>
+</html>

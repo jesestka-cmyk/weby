@@ -15,3 +15,4 @@ Sbírka webů. Každý web má vlastní složku a vlastní Vercel projekt (Root 
 | `montessori-iris/` | Montessori IRIS Trutnov — návrh webu Montessori programu při ZŠ Náchodská 18 (třídy, náš den, celotýdny, mýty, kronika, pro rodiče, kontakt) |
 | `montessori-iris-prezentace/` | Montessori IRIS Trutnov — interaktivní prezentace pro město a kraj (10 slidů, rozpočtová kalkulačka, financování) |
 | `monumenty/` | Světelné monumenty 2026 — katalog ilustro (34 konceptů, rejstřík s filtry, lightbox), úvodní intro se světelným prstencem a cinknutím |
+| `montessori-iris-anketa/` | Montessori IRIS Trutnov — interaktivní anketa pro rodiče budoucích prvňáčků (9 otázek, kontakt, připraveno na Google Sheets) |
