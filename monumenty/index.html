@@ -196,7 +196,7 @@ body.dt-on{overflow:hidden}
 .card.big,.card.wide{grid-column:auto!important;grid-row:auto!important}
 .card .ph{position:relative!important;inset:auto!important;aspect-ratio:16/10!important;overflow:hidden}
 .card .ph::after{display:none}
-.card .ph{cursor:zoom-in}
+.card .ph{cursor:pointer}
 .card .num{top:14px;left:14px;background:rgba(7,8,10,.7);padding:6px 10px;border-radius:99px}
 .card .cap{position:static!important;padding:20px 0 0!important}
 .card .cap b{font-size:clamp(28px,2.3vw,38px)!important;margin-bottom:8px}
@@ -405,7 +405,7 @@ M.forEach((m,i)=>{
   c.innerHTML=`<div class="ph"><img loading="lazy" decoding="async" src="img/t/${pad(m.img[0])}.webp" alt="${m.n}"></div>
     <span class="num">№ ${m.no}</span><span class="open">↗</span>
     <div class="cap"><span class="cat2">${CATS[m.c]}</span><b>${m.n}</b><span class="tg">${m.t}</span><span class="ds">${m.d}</span><div class="mt"><span>${m.s[1]}</span><span>${m.s[0]}</span></div><span class="more">Detail a parametry →</span></div>`;
-  c.onclick=e=>{e.preventDefault();if(e.target.closest(".ph")){openZM(`img/${pad(m.img[0])}.webp`,m.n);}else openDT(i);};
+  c.onclick=e=>{e.preventDefault();openDT(i);};
   G.appendChild(c);
 });
 
@@ -460,97 +460,116 @@ ZM.addEventListener("click",e=>{if(e.target===ZI||e.target===ZM||e.target.id==="
 const fromHash=()=>{const h=location.hash.slice(1);const i=M.findIndex(m=>m.id===h);if(i>=0){openDT(i,false);return true;}return false;};
 const deepLink=fromHash();
 
-/* ===== INTRO (3 s): tečka → světlo obkreslí prstenec přesně na místě prstence z fotky → cinknutí → fotka se vynoří ===== */
+/* ===== INTRO (3 s) „Diamantový prsten“: tenký obrys → vzepětí → záblesk diamantu nahoře + cinknutí → světlo se rozlije po kruhu → fotka ===== */
 (function(){
   const I=document.getElementById("intro"),C=document.getElementById("ic"),X=C.getContext("2d");
   const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
   const fin=()=>{document.body.classList.remove("intro-on");I.remove();};
   if(reduce||deepLink){fin();return;}
 
-  const sW=new Audio("zvuky/intro-whoosh.mp3"),sC=new Audio("zvuky/intro-chime.mp3");sW.volume=.8;
-  let chimed=false,whooshed=false,blocked=false;
+  // zvuk: hluboké vzepětí (syntéza v prohlížeči) + cinknutí z ElevenLabs
+  const sC=new Audio("zvuky/intro-chime.mp3");let AC=null,chimed=false,blocked=false;
+  try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+  function swell(){
+    if(!AC||AC.state!=="running")return;
+    const t=AC.currentTime,out=AC.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.32,t+1.05);out.gain.exponentialRampToValueAtTime(.0008,t+2.6);out.connect(AC.destination);
+    [[46,"sine",1],[92,"triangle",.35],[138,"sine",.12]].forEach(([f,type,g])=>{const o=AC.createOscillator(),gg=AC.createGain();o.type=type;o.frequency.setValueAtTime(f*.85,t);o.frequency.linearRampToValueAtTime(f,t+1.05);gg.gain.value=g;o.connect(gg).connect(out);o.start(t);o.stop(t+2.7);});
+    // vzdušný šum, který se zvedá k záblesku
+    const n=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const ns=AC.createBufferSource(),bp=AC.createBiquadFilter(),ng=AC.createGain();ns.buffer=n;bp.type="bandpass";bp.Q.value=.8;
+    bp.frequency.setValueAtTime(300,t);bp.frequency.exponentialRampToValueAtTime(4200,t+1.1);
+    ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(.05,t+1.0);ng.gain.exponentialRampToValueAtTime(.0005,t+1.6);
+    ns.connect(bp).connect(ng).connect(AC.destination);ns.start(t);ns.stop(t+1.8);
+  }
+  if(AC&&AC.state==="suspended")AC.resume().catch(()=>{});
   const play=a=>{const p=a.play();if(p)p.catch(()=>{blocked=true;});};
-  I.addEventListener("pointerdown",()=>{if(blocked&&!chimed){chimed=true;sC.play().catch(()=>{});}});
+  I.addEventListener("pointerdown",()=>{if(AC&&AC.state!=="running")AC.resume();if(blocked&&!chimed){chimed=true;sC.play().catch(()=>{});}});
 
-  // poloha prstence na hlavní fotce (fotka 1408×768: střed 701/273, LED linka r=122, odraz ve vodě střed y=573)
+  // poloha prstence na hlavní fotce (fotka 1408×768: střed 701/273, LED linka r=122)
   const IMG=document.querySelector(".cover img");
-  let W,H,D,cx,cy,R,ry;
+  let W,H,D,cx,cy,R;
   function size(){
-    D=Math.min(devicePixelRatio||1,2);W=C.width=innerWidth*D;H=C.height=innerHeight*D;
+    D=Math.min(devicePixelRatio||1,3);W=C.width=Math.round(innerWidth*D);H=C.height=Math.round(innerHeight*D);
     const rc=IMG.getBoundingClientRect(),s=Math.max(rc.width/1408,rc.height/768);
     const ox=rc.left+(rc.width-1408*s)/2,oy=rc.top+(rc.height-768*s)/2;
-    cx=(ox+701*s)*D;cy=(oy+273*s)*D;R=122*s*D;ry=(oy+573*s)*D;
+    cx=(ox+701*s)*D;cy=(oy+273*s)*D;R=122*s*D;
   }
   size();addEventListener("resize",size);
-  frame0();I.style.background="transparent";
+  X.fillStyle="#000";X.fillRect(0,0,W,H);I.style.background="transparent";
 
-  const T={dot:0,draw:.45,drawEnd:1.55,ign:1.6,reveal:1.85,end:3.0};
+  // jemný šum proti pruhování záře
+  const N=document.createElement("canvas");N.width=N.height=128;const nx=N.getContext("2d"),nd=nx.createImageData(128,128);
+  for(let i=0;i<nd.data.length;i+=4){const v=Math.random()*255;nd.data[i]=nd.data[i+1]=nd.data[i+2]=v;nd.data[i+3]=255;}nx.putImageData(nd,0,0);
+  const NP=X.createPattern(N,"repeat");
+
+  const T={ghost:0,swell:.15,beads:.55,flash:1.1,spreadEnd:1.85,reveal:1.75,end:3.0};
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-  const start=-Math.PI/2,sp=[];let t0=null,done=false;
+  const top=-Math.PI/2;let t0=null,done=false,swelled=false;
 
   function line(y,a0,a1,alpha,boost,sy){
     if(a1<=a0)return;
     X.save();X.translate(cx,y);X.scale(1,sy||1);
-    // 1) koróna – měkká zář, která se od kruhu rozplývá do tmy (jen na už nakreslené části)
+    // jemná koróna – úzký měkký závoj kolem linky
     X.save();if(a1-a0<Math.PI*2-.001){X.beginPath();X.moveTo(0,0);X.arc(0,0,R*2,a0,a1);X.closePath();X.clip();}
-    const r0=R*.5,r1=R*2.1,f=v=>(v-r0)/(r1-r0),k=alpha*(.55+boost*.6);
+    const r0=R*.85,r1=R*1.5,f=v=>(v-r0)/(r1-r0),k=alpha*(.7+boost*.5);
     const g=X.createRadialGradient(0,0,r0,0,0,r1);
-    g.addColorStop(0,"rgba(255,170,80,0)");
-    g.addColorStop(f(R*.8),`rgba(255,175,90,${.05*k})`);
-    g.addColorStop(f(R*.93),`rgba(255,180,95,${.16*k})`);
-    g.addColorStop(f(R*.985),`rgba(255,200,130,${.45*k})`);
-    g.addColorStop(f(R),`rgba(255,225,175,${.75*k})`);
-    g.addColorStop(f(R*1.03),`rgba(255,190,115,${.40*k})`);
-    g.addColorStop(f(R*1.12),`rgba(255,165,75,${.22*k})`);
-    g.addColorStop(f(R*1.35),`rgba(255,145,55,${.09*k})`);
-    g.addColorStop(f(R*1.7),`rgba(255,130,45,${.03*k})`);
-    g.addColorStop(1,"rgba(255,140,50,0)");
+    g.addColorStop(0,"rgba(255,190,120,0)");
+    g.addColorStop(f(R*.96),`rgba(255,200,140,${.05*k})`);
+    g.addColorStop(f(R),`rgba(255,215,165,${.22*k})`);
+    g.addColorStop(f(R*1.04),`rgba(255,195,130,${.07*k})`);
+    g.addColorStop(f(R*1.15),`rgba(255,180,110,${.025*k})`);
+    g.addColorStop(1,"rgba(255,170,100,0)");
     X.fillStyle=g;X.fillRect(-r1,-r1,r1*2,r1*2);X.restore();
-    X.lineCap="round";
-    // 2) teplá zlatá záře
-    X.globalAlpha=alpha*.55;X.strokeStyle="#ffb45a";X.lineWidth=(9+boost*8)*D;X.shadowColor="#ff9f3a";X.shadowBlur=(30+boost*30)*D;
-    X.beginPath();X.arc(0,0,R,a0,a1);X.stroke();
-    // 3) tenké skoro bílé jádro
-    X.globalAlpha=alpha;X.strokeStyle="#fffaf0";X.lineWidth=(1.6+boost*.8)*D;X.shadowColor="#fff1d6";X.shadowBlur=(6+boost*8)*D;
-    X.stroke();X.restore();
+    X.lineCap="round";X.beginPath();X.arc(0,0,R,a0,a1);
+    // tenký teplý svit
+    X.globalAlpha=alpha*.45;X.strokeStyle="#ffd7a0";X.lineWidth=(2.6+boost*1.4)*D;X.shadowColor="#ffc27a";X.shadowBlur=(10+boost*10)*D;X.stroke();
+    // ostrá vlasová linka
+    X.globalAlpha=alpha;X.strokeStyle="#fffdf7";X.lineWidth=.9*D;X.shadowColor="#fff4e0";X.shadowBlur=3*D;X.stroke();
+    X.restore();
   }
-  function head(x,y,a){const g=X.createRadialGradient(x,y,0,x,y,12*D);
-    g.addColorStop(0,`rgba(255,252,240,${a})`);g.addColorStop(.35,`rgba(255,214,150,${a*.45})`);g.addColorStop(1,"rgba(255,190,100,0)");
-    X.fillStyle=g;X.beginPath();X.arc(x,y,12*D,0,7);X.fill();}
-  function frame0(){X.fillStyle="#000";X.fillRect(0,0,W,H);}
+  function glow(x,y,r,a,col){const g=X.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,`rgba(255,253,245,${a})`);g.addColorStop(.18,`rgba(${col},${a*.55})`);g.addColorStop(.5,`rgba(${col},${a*.12})`);g.addColorStop(1,`rgba(${col},0)`);
+    X.fillStyle=g;X.beginPath();X.arc(x,y,r,0,7);X.fill();}
+  function streak(x,y,len,th,a){ // filmový odlesk
+    const g=X.createLinearGradient(x-len,0,x+len,0);
+    g.addColorStop(0,"rgba(255,200,140,0)");g.addColorStop(.42,`rgba(255,220,175,${a*.35})`);g.addColorStop(.5,`rgba(255,250,240,${a})`);g.addColorStop(.58,`rgba(255,220,175,${a*.35})`);g.addColorStop(1,"rgba(255,200,140,0)");
+    X.fillStyle=g;X.fillRect(x-len,y-th/2,len*2,th);}
   function frame(now){
-    if(done)return;if(t0===null)t0=now;const t=(now-t0)/1000;
-    if(!whooshed&&t>.05){whooshed=true;try{sW.currentTime=.6;}catch(e){}play(sW);}
-    if(!chimed&&t>=T.ign){chimed=true;play(sC);}
+    if(done)return;if(t0===null)t0=now;const FT=+(new URLSearchParams(location.search).get("introT")||0);const t=FT||(now-t0)/1000;
+    if(!swelled&&t>=T.swell){swelled=true;swell();}
+    if(!chimed&&t>=T.flash){chimed=true;play(sC);}
     X.clearRect(0,0,W,H);
-    // černá clona, která se rozplyne a odhalí fotku
-    const bg=1-ease(cl((t-T.reveal)/.9));X.fillStyle=`rgba(0,0,0,${bg})`;X.fillRect(0,0,W,H);
+    const bg=1-ease(cl((t-T.reveal)/1.0));X.fillStyle=`rgba(0,0,0,${bg})`;X.fillRect(0,0,W,H);
     if(t>=T.reveal&&document.body.classList.contains("intro-on"))document.body.classList.remove("intro-on");
     X.globalCompositeOperation="lighter";
-    const pd=ease(cl((t-T.draw)/(T.drawEnd-T.draw)));
-    const ign=cl((t-T.ign)/.15)*(1-cl((t-T.ign-.25)/.5));
-    const settle=1-cl((t-T.reveal-.35)/.8);       // světlo splyne s prstencem na fotce
-    // tečka
-    if(t<T.draw+.15){const fl=t<.35?(Math.sin(t*55)>0?1:.3):1;head(cx,cy-R,fl*(1-cl((t-T.draw)/.15)));}
-    if(t>=T.draw){
-      const a1=start+Math.PI*2*pd;
-      line(cy,start,a1,(.95)*settle,ign);
-      if(pd<1){const hx=cx+Math.cos(a1)*R,hy=cy+Math.sin(a1)*R;head(hx,hy,1);
-        if(Math.random()<.3)sp.push({x:hx,y:hy,vx:(Math.random()-.5)*.8*D,vy:(Math.random()-.5)*.8*D,l:1});}
-      // jemný odraz na hladině (sedí na odraz ve fotce)
-      const ra=cl((t-T.drawEnd+.3)/.5)*.3*settle;
-      if(ra>0)line(ry,-start-Math.PI*2*pd,-start,ra,ign*.5,1);
-      if(ign>0){const g=X.createRadialGradient(cx,cy,R*.6,cx,cy,R*2.2);
-        g.addColorStop(0,`rgba(255,205,140,${.14*ign})`);g.addColorStop(1,"rgba(255,205,140,0)");X.fillStyle=g;X.fillRect(0,0,W,H);}
+    const settle=1-cl((t-T.reveal-.45)/.75);
+    const fx=cx,fy=cy-R;
+    // 1) tenký obrys kruhu – „zatmění“
+    const gh=cl(t/.5)*(1-cl((t-T.flash)/.6))*.22;
+    if(gh>0){X.save();X.globalAlpha=gh;X.strokeStyle="#c9945a";X.lineWidth=.8*D;X.beginPath();X.arc(cx,cy,R,0,7);X.stroke();X.restore();}
+    // 2) perličky světla na horním okraji před zábleskem
+    if(t>T.beads&&t<T.flash+.1){const k=cl((t-T.beads)/(T.flash-T.beads));
+      [-.42,-.24,-.1,.1,.24,.42].forEach((o,i)=>{const fl=.5+.5*Math.sin(t*40+i*1.7);glow(cx+Math.cos(top+o)*R,cy+Math.sin(top+o)*R,(3+k*4)*D,k*fl*.7,"255,205,140");});}
+    // 3) světlo se z diamantu rozlije oběma směry po kruhu
+    const sp=ease(cl((t-T.flash)/(T.spreadEnd-T.flash)));
+    const boost=cl((t-T.flash)/.08)*(1-cl((t-T.flash-.15)/.7));
+    if(sp>0)line(cy,top-Math.PI*sp,top+Math.PI*sp,.95*settle,boost);
+    // 4) diamant – oslnivý bod s odleskem
+    const dIn=cl((t-T.flash+.12)/.12),dOut=1-cl((t-T.flash-.1)/1.1);const dm=dIn*dOut;
+    if(dm>0){
+      glow(fx,fy,(60+boost*60)*D,.55*dm,"255,196,120");
+      glow(fx,fy,14*D,1*dm,"255,230,190");
+      streak(fx,fy,R*(1.2+1.4*dm),1.6*D,.9*dm);
+      X.save();X.translate(fx,fy);X.rotate(Math.PI/2);streak(0,0,R*.35*dm,1.1*D,.6*dm);X.restore();
     }
-    X.fillStyle="#ffe8c4";
-    for(let i=sp.length-1;i>=0;i--){const s=sp[i];s.x+=s.vx;s.y+=s.vy;s.l-=.03;if(s.l<=0){sp.splice(i,1);continue;}
-      X.globalAlpha=s.l*.8;X.beginPath();X.arc(s.x,s.y,1.1*D,0,7);X.fill();}
-    X.globalAlpha=1;X.globalCompositeOperation="source-over";
+    X.globalCompositeOperation="source-over";
+    // jemný šum proti pruhům
+    X.globalAlpha=.035*bg;X.fillStyle=NP;X.fillRect(0,0,W,H);X.globalAlpha=1;
+    if(FT)return;
     if(t>=T.end){done=true;fin();return;}
     requestAnimationFrame(frame);
   }
-  document.getElementById("skip").onclick=()=>{done=true;sW.pause();fin();};
+  document.getElementById("skip").onclick=()=>{done=true;fin();};
   requestAnimationFrame(frame);
 })();
 
