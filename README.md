@@ -17,3 +17,4 @@ Sbírka webů. Každý web má vlastní složku a vlastní Vercel projekt (Root 
 | `monumenty/` | Světelné monumenty 2026 — katalog ilustro (34 konceptů, rejstřík s filtry, lightbox), úvodní intro se světelným prstencem a cinknutím |
 | `montessori-iris-anketa/` | Montessori IRIS Trutnov — interaktivní anketa pro rodiče budoucích prvňáčků (9 otázek, kontakt, připraveno na Google Sheets) |
 | `doneria/` | DÖNERIA — Döner z ohně, fiktivní bistro; scroll web z AI videa (Higgsfield, MAGI-2) přehrávaného po snímcích, teplota 105→220 °C, jiskry v canvasu, menu s košíkem |
+| `ilustro-klienti/` | ilustro — filmová prezentace pro klienty (13 scén, částicové přechody, zvuky a hudba, před/po posuvník, 3D weby, odkazy na katalogy) |
