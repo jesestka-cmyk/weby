@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DÖNERIA — Döner z ohně | Praha</title>
+<meta name="description" content="DÖNERIA – pražský döner z žhavé stěny. Ukázkový web, fiktivní značka.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔥%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0706; --ink:#f6eee6; --mute:#a8968a; --fire:#ff6a1a; --ember:#ffb347; --chili:#e2361b;
+  --line:rgba(255,190,140,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.disp{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.88;letter-spacing:.01em}
+
+/* ---------- loader ---------- */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .wrap{text-align:center}
+#loader .logo{padding-top:.14em;font-size:clamp(48px,10vw,120px);background:linear-gradient(180deg,#fff2df,#ff8a3d 60%,#c2350f);-webkit-background-clip:text;background-clip:text;color:transparent}
+#loader .bar{width:220px;height:2px;background:#2a1d17;margin:22px auto 10px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--chili),var(--ember));box-shadow:0 0 12px var(--fire)}
+#loader .pct{font-size:12px;color:var(--mute)}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,4vw,56px);mix-blend-mode:normal;transition:background .4s,padding .4s}
+nav.solid{background:rgba(10,7,6,.72);backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+nav .brand{font-family:Anton;font-size:26px;letter-spacing:.04em}
+nav .brand b{color:var(--fire);font-weight:400}
+nav ul{display:flex;gap:30px;list-style:none;font-size:12px}
+nav ul a{opacity:.75;transition:opacity .2s}
+nav ul a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:linear-gradient(135deg,var(--fire),var(--chili));color:#fff;font-weight:600;font-size:14px;box-shadow:0 10px 40px -10px rgba(255,90,20,.8);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(255,110,30,.95)}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}
+@media(max-width:820px){nav ul{display:none}}
+
+/* ---------- scroll film ---------- */
+#film{position:relative;height:900vh}
+#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#embers{pointer-events:none;mix-blend-mode:screen}
+.shade{position:absolute;inset:0;pointer-events:none;
+  background:
+   linear-gradient(90deg,rgba(10,7,6,.92) 0%,rgba(10,7,6,.55) 30%,rgba(10,7,6,0) 55%),
+   linear-gradient(0deg,rgba(10,7,6,.85) 0%,rgba(10,7,6,0) 22%),
+   linear-gradient(180deg,rgba(10,7,6,.55) 0%,rgba(10,7,6,0) 16%)}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
+
+.chap{position:absolute;left:clamp(20px,6vw,96px);top:50%;transform:translateY(-50%);max-width:min(560px,46vw);opacity:0;pointer-events:none;will-change:opacity,transform}
+.chap.on{pointer-events:auto}
+.chap .tag{font-size:12px;color:var(--ember);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.chap .tag:before{content:"";width:34px;height:1px;background:var(--ember)}
+.chap h2{font-size:clamp(48px,7.4vw,124px)}
+.chap h2 em{font-style:normal;color:var(--fire);text-shadow:0 0 40px rgba(255,100,20,.55)}
+.chap p{margin-top:22px;color:#d9c9bd;font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-width:440px}
+
+#hero{max-width:min(980px,62vw)}
+#hero h1{padding-top:.14em;font-size:clamp(72px,11.5vw,200px);background:linear-gradient(180deg,#fff7ec 10%,#ffd09a 50%,#ff7a2a 85%,#e2451a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(255,90,20,.35))}
+#hero h1 .uml{position:relative}
+#hero .sub{margin-top:18px;font-size:clamp(16px,1.6vw,22px);color:#eadbcf;max-width:460px;line-height:1.45}
+#hero .cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.scrollhint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:11px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .4s}
+.scrollhint i{width:1px;height:46px;background:linear-gradient(var(--ember),transparent);animation:drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* temperature gauge */
+.temp{display:flex;align-items:flex-end;gap:14px;margin-top:26px}
+.temp .num{font-family:Anton;font-size:clamp(64px,8vw,132px);line-height:.85;color:#fff;text-shadow:0 0 30px rgba(255,110,30,.7)}
+.temp .unit{font-family:Anton;font-size:clamp(26px,3vw,44px);color:var(--fire);margin-bottom:6px}
+.gauge{margin-top:16px;width:min(380px,80%);height:4px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd18a,var(--fire),var(--chili));box-shadow:0 0 14px var(--fire)}
+.spec{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:8px 22px;font-size:12px;color:var(--mute)}
+.spec b{color:var(--ink);font-weight:600}
+
+/* progress rail */
+#rail{text-shadow:0 1px 8px rgba(0,0,0,.9);position:absolute;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;font-size:10px;color:var(--mute)}
+#rail span{display:flex;align-items:center;gap:10px;justify-content:flex-end;transition:color .3s}
+#rail span:after{content:"";width:18px;height:1px;background:currentColor;transition:width .3s}
+#rail span.on{color:var(--ember)}
+#rail span.on:after{width:40px}
+@media(max-width:820px){#rail{display:none}}
+
+/* chapter word flash on explosion */
+.flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 68% 50%,rgba(255,170,80,.55),rgba(255,90,20,0) 55%);opacity:0;mix-blend-mode:screen}
+
+@media(max-width:820px){
+  #hero{max-width:none}
+  .shade{background:linear-gradient(0deg,rgba(10,7,6,.95) 0%,rgba(10,7,6,.7) 38%,rgba(10,7,6,0) 62%),linear-gradient(180deg,rgba(10,7,6,.6) 0%,rgba(10,7,6,0) 18%)}
+  .chap{top:auto;bottom:9vh;transform:none;max-width:none;right:20px}
+  .chap p{font-size:15px}
+  .spec{display:none}
+  .scrollhint{display:none}
+}
+
+/* ---------- sections ---------- */
+section.block{position:relative;padding:clamp(90px,12vw,170px) clamp(20px,6vw,96px)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.head .tag{font-size:12px;color:var(--ember);margin-bottom:16px;display:block}
+.head h2{font-size:clamp(50px,7vw,112px)}
+.head p{max-width:380px;color:var(--mute);line-height:1.6}
+
+#menu{background:radial-gradient(1200px 600px at 80% 0%,rgba(255,90,20,.12),transparent 60%),var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{position:relative;border-radius:22px;overflow:hidden;background:#140d0a;border:1px solid var(--line);transform-style:preserve-3d;transition:transform .25s ease,border-color .3s,box-shadow .3s;cursor:pointer;opacity:0;translate:0 50px}
+.card.in{opacity:1;translate:0 0;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.8,.2,1),transform .25s ease,border-color .3s,box-shadow .3s}
+.card:hover{border-color:rgba(255,140,60,.55);box-shadow:0 30px 80px -30px rgba(255,90,20,.6)}
+.card .ph{aspect-ratio:4/5;overflow:hidden;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.08)}
+.card .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#140d0a 2%,transparent 45%)}
+.card .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,200,140,.18),transparent 45%);opacity:0;transition:opacity .3s;z-index:2}
+.card:hover .glare{opacity:1}
+.card .info{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:3}
+.card .no{font-size:11px;color:var(--ember)}
+.card h3{font-family:Anton;font-size:34px;text-transform:uppercase;margin-top:6px}
+.card .desc{color:var(--mute);font-size:13.5px;line-height:1.5;margin-top:6px;min-height:40px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.card .price{font-family:Anton;font-size:28px;color:var(--ink)}
+.card .add{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--fire);color:#fff;font-size:22px;transition:transform .3s}
+.card:hover .add{transform:rotate(90deg)}
+
+.sauces{margin-top:50px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sauces .lbl{font-size:12px;color:var(--mute);margin-right:8px}
+.chip{padding:11px 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;cursor:pointer;transition:all .25s;user-select:none}
+.chip:hover{border-color:var(--ember)}
+.chip.on{background:var(--ink);color:#120b08;border-color:var(--ink)}
+#basket{margin-top:26px;font-size:13px;color:var(--mute);min-height:20px}
+#basket b{color:var(--ember)}
+
+/* stats */
+#stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr);gap:50px 20px}}
+.stat .v{font-family:Anton;font-size:clamp(56px,7vw,110px);line-height:1;background:linear-gradient(180deg,#fff,#ffb070);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .v small{font-size:.45em;color:var(--fire);-webkit-text-fill-color:var(--fire)}
+.stat .k{margin-top:10px;font-size:12px;color:var(--mute)}
+.marquee{margin-top:110px;white-space:nowrap;font-family:Anton;font-size:clamp(60px,9vw,150px);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,170,110,.35)}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}
+.marquee span{padding-right:60px}
+.marquee span:nth-child(2n){-webkit-text-stroke:0;color:var(--fire)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* visit */
+#visit .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+@media(max-width:900px){#visit .grid{grid-template-columns:1fr}}
+#visit h2{font-size:clamp(56px,8vw,140px)}
+#visit h2 em{font-style:normal;color:var(--fire)}
+.hours{border:1px solid var(--line);border-radius:22px;padding:30px;background:rgba(255,255,255,.02)}
+.hours .r{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hours .r:last-of-type{border-bottom:0}
+.hours .r span:last-child{color:var(--ember)}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:12px;margin-bottom:16px;color:#9fe3a5}
+.open i{width:8px;height:8px;border-radius:50%;background:#5fdc6c;box-shadow:0 0 10px #5fdc6c;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+footer{padding:36px clamp(20px,6vw,96px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--mute);border-top:1px solid var(--line)}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.grain,.marquee div{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="wrap">
+  <div class="logo disp">DÖNERIA</div>
+  <div class="bar"><i id="lbar"></i></div>
+  <div class="pct mono" id="lpct">Rozpaluju stěnu… 0 %</div>
+</div></div>
+
+<nav id="nav">
+  <a class="brand" href="#top">DÖNER<b>IA</b></a>
+  <ul class="mono">
+    <li><a href="#film">Oheň</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#stats">Čísla</a></li>
+    <li><a href="#visit">Kde nás najdeš</a></li>
+  </ul>
+  <a class="btn" href="#menu">Objednat</a>
+</nav>
+
+<div id="film">
+  <div id="stage">
+    <canvas id="seq"></canvas>
+    <div class="flash" id="flash"></div>
+    <canvas id="embers"></canvas>
+    <div class="shade"></div>
+    <div class="grain"></div>
+
+    <div class="chap" id="hero" data-in="-1" data-out="0.1">
+      <div class="tag mono">Praha · Döner z ohně</div>
+      <h1 class="disp">DÖNERIA</h1>
+      <p class="sub">Maso, co se celý den točí u žhavé stěny. Pide z vlastní pece. Omáčky, které děláme ráno.</p>
+      <div class="cta"><a class="btn" href="#menu">Chci döner →</a><a class="btn ghost" href="#visit">Kde nás najdeš</a></div>
+    </div>
+
+    <div class="chap" id="c1" data-in="0.13" data-out="0.36">
+      <div class="tag mono">01 · Žhavá stěna</div>
+      <h2 class="disp">Pomalý<br><em>oheň</em></h2>
+      <div class="temp"><span class="num" id="tnum">105</span><span class="unit">°C</span></div>
+      <div class="gauge"><i id="tbar"></i></div>
+      <div class="spec mono">
+        <span>Marináda</span><b>21 hodin</b>
+        <span>Vrstvy masa</span><b>64 ručně</b>
+        <span>Otáčka</span><b>1 za 40 s</b>
+      </div>
+    </div>
+
+    <div class="chap" id="c2" data-in="0.42" data-out="0.57">
+      <div class="tag mono">02 · Kůrka</div>
+      <h2 class="disp">Tenko.<br><em>Křupavě.</em></h2>
+      <p>Krájíme jen to, co oheň právě dopekl. Venku kůrka, uvnitř šťáva. Žádné přihřívání, žádné kompromisy.</p>
+    </div>
+
+    <div class="chap" id="c3" data-in="0.6" data-out="0.74">
+      <div class="tag mono">03 · Každých 20 minut</div>
+      <h2 class="disp">Pide<br><em>z pece</em></h2>
+      <p>Kvásek, kamenná pec, sezam. Pide peču celý den, takže do ruky dostaneš vždycky teplý.</p>
+    </div>
+
+    <div class="chap" id="c4" data-in="0.82" data-out="1.01">
+      <div class="tag mono">04 · Výbuch chuti</div>
+      <h2 class="disp">Ze dvou<br><em>světů</em></h2>
+      <p>Recept z Ankary, zelenina od farmářů z Polabí. Döner, jak ho znáš z Berlína, jen poctivější.</p>
+      <div class="cta" style="margin-top:26px"><a class="btn" href="#menu">Poskládej si svůj →</a></div>
+    </div>
+
+    <div id="rail" class="mono">
+      <span data-k="0">Start</span><span data-k="1">Oheň</span><span data-k="2">Kůrka</span><span data-k="3">Pide</span><span data-k="4">Výbuch</span>
+    </div>
+    <div class="scrollhint mono" id="hint">Scrolluj<i></i></div>
+  </div>
+</div>
+
+<section class="block" id="menu">
+  <div class="head reveal">
+    <div><span class="tag mono">05 · Menu</span><h2 class="disp">Poskládej<br>si döner</h2></div>
+    <p>Čtyři klasiky, pět omáček. Klikni na omáčky, které chceš, a přidej si jídlo do košíku.</p>
+  </div>
+  <div class="cards">
+    <div class="card" data-name="Klasik Pide" data-price="169"><div class="glare"></div><div class="ph"><img src="img/menu1.webp" alt="Döner v pide chlebu" loading="lazy"></div>
+      <div class="info"><div class="no mono">01</div><h3>Klasik Pide</h3><div class="desc">Pide z pece, maso ze stěny, salát, rajče, cibule, česneková.</div><div class="row"><span class="price">169 Kč</span><span class="add">+</span></div></div></div>
+    <div class="card" data-name="Dürüm" data-price="179"><div class="glare"></div><div class="ph"><img src="img/menu2.webp" alt="Dürüm wrap" loading="lazy"></div>
+      <div class="info"><div class="no mono">02</div><h3>Dürüm</h3><div class="desc">Tenký lavaš, dvojitá porce masa, pálivé chilli.</div><div class="row"><span class="price">179 Kč</span><span class="add">+</span></div></div></div>
+    <div class="card" data-name="Döner Box" data-price="159"><div class="glare"></div><div class="ph"><img src="img/menu3.webp" alt="Döner box s hranolky" loading="lazy"></div>
+      <div class="info"><div class="no mono">03</div><h3>Döner Box</h3><div class="desc">Hranolky, maso, dvě omáčky, petržel. Na cestu.</div><div class="row"><span class="price">159 Kč</span><span class="add">+</span></div></div></div>
+    <div class="card" data-name="Talíř Ankara" data-price="229"><div class="glare"></div><div class="ph"><img src="img/menu4.webp" alt="Döner talíř" loading="lazy"></div>
+      <div class="info"><div class="no mono">04</div><h3>Talíř Ankara</h3><div class="desc">Bulgur, grilovaná paprika, salát, tzatziki. Naplno.</div><div class="row"><span class="price">229 Kč</span><span class="add">+</span></div></div></div>
+  </div>
+  <div class="sauces reveal">
+    <span class="lbl mono">Omáčky</span>
+    <span class="chip on">Česneková</span><span class="chip">Chilli</span><span class="chip">Jogurt &amp; máta</span><span class="chip">Sumak</span><span class="chip">ŽÁR 🔥</span>
+  </div>
+  <div id="basket" class="mono">Košík je prázdný</div>
+</section>
+
+<section class="block" id="stats">
+  <div class="head reveal"><div><span class="tag mono">06 · Čísla</span><h2 class="disp">Za týden</h2></div></div>
+  <div class="stats">
+    <div class="stat reveal"><div class="v" data-to="3876">0</div><div class="k mono">Döner za týden</div></div>
+    <div class="stat reveal"><div class="v"><span data-to="220">0</span><small>°C</small></div><div class="k mono">Teplota stěny</div></div>
+    <div class="stat reveal"><div class="v"><span data-to="21">0</span><small>h</small></div><div class="k mono">Marináda</div></div>
+    <div class="stat reveal"><div class="v" data-to="1460">0</div><div class="k mono">Pide z pece</div></div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Oheň</span><span>Kůrka</span><span>Pide</span><span>Omáčka</span><span>Oheň</span><span>Kůrka</span><span>Pide</span><span>Omáčka</span>
+  </div></div>
+</section>
+
+<section class="block" id="visit">
+  <div class="grid">
+    <div class="reveal">
+      <span class="tag mono" style="color:var(--ember);font-size:12px">07 · Přijď</span>
+      <h2 class="disp" style="margin-top:16px">Stěna<br>je <em>rozpálená</em></h2>
+      <p style="margin-top:24px;color:var(--mute);max-width:420px;line-height:1.6">Bistro u náplavky, 30 míst, výdejní okno do ulice. Objednávky taky přes aplikace.</p>
+      <div class="cta" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#menu">Objednat online</a><a class="btn ghost" href="#top">Zpět nahoru ↑</a></div>
+    </div>
+    <div class="hours reveal">
+      <div class="open mono" id="open"><i></i>Teď otevřeno</div>
+      <div class="r"><span>Po – Čt</span><span>11:00 – 23:00</span></div>
+      <div class="r"><span>Pá – So</span><span>11:00 – 03:00</span></div>
+      <div class="r"><span>Neděle</span><span>12:00 – 22:00</span></div>
+      <div class="r"><span>Adresa</span><span>Praha · u náplavky</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="mono">
+  <span>© 2026 DÖNERIA</span>
+  <span>Ukázkový web · fiktivní značka</span>
+</footer>
+
+<script>
+(() => {
+  const FRAMES = 354, FPS = 25;
+  let lastDrawn = -1, mx = 0, my = 0, pmx = 0, pmy = 0, cur = 0, t0 = performance.now(), energy = 0.25;
+  const imgs = new Array(FRAMES);
+  const loaded = new Uint8Array(FRAMES);
+
+  /* ---------- progressive loading: every 6th frame first, then the rest ---------- */
+  const lbar = document.getElementById('lbar'), lpct = document.getElementById('lpct');
+  let firstPassReady = false;
+  const setLoad = p => { lbar.style.width = (p * 100) + '%'; lpct.textContent = `Rozpaluju stěnu… ${Math.round(p * 100)} %`; };
+  const src = i => `frames/f${String(i + 1).padStart(3, '0')}.webp`;
+  async function loadFrame(i) {
+    try { const b = await (await fetch(src(i))).blob(); imgs[i] = await createImageBitmap(b); loaded[i] = 1; } catch (e) {}
+  }
+  async function loadSet(list, onEach) {
+    let q = 0; const worker = async () => { while (q < list.length) { const i = list[q++]; await loadFrame(i); onEach && onEach(); } };
+    await Promise.all(Array.from({ length: 8 }, worker));
+  }
+  (async () => {
+    const first = [], rest = [];
+    for (let i = 0; i < FRAMES; i++) (i % 6 === 0 || i === FRAMES - 1 ? first : rest).push(i);
+    let n = 0; await loadSet(first, () => setLoad(++n / first.length));
+    firstPassReady = true; start();
+    // fill the gaps coarse-to-fine
+    rest.sort((x, y) => (x % 6 === 3 ? 0 : 1) - (y % 6 === 3 ? 0 : 1) || x - y);
+    loadSet(rest);
+  })();
+
+  let shown = null;
+  function nearest(i) {
+    for (let d = 0; d <= i; d++) if (loaded[i - d]) return (shown = imgs[i - d]);
+    return shown;
+  }
+
+  /* ---------- canvas ---------- */
+  const cv = document.getElementById('seq'), ctx = cv.getContext('2d');
+  const ev = document.getElementById('embers'), ex = ev.getContext('2d');
+  let W, H, DPR;
+  let stableH = innerHeight, lastW = innerWidth;
+  function resize() {
+    if (innerWidth !== lastW || Math.abs(innerHeight - stableH) > 160) { stableH = innerHeight; lastW = innerWidth; }
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    [cv, ev].forEach(c => { c.width = W * DPR; c.height = H * DPR; });
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ex.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.imageSmoothingQuality = 'high';
+    lastDrawn = -1;
+  }
+  addEventListener('resize', resize); resize();
+
+  function draw(f) {
+    const im = nearest(f); if (!im) return;
+    const iw = im.width, ih = im.height;
+    const portrait = W < H;
+    const s = Math.max(W / iw, H / ih) * (1.04 + Math.sin(performance.now() / 2600) * 0.006);      // slight overscan for parallax
+    const dw = iw * s, dh = ih * s;
+    // horizontal point of interest in the source frame (spit / macro / kebab)
+    // smooth (not stepped) point of interest, so the crop never jumps sideways
+    const ease = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const poi = 0.6 - 0.1 * ease(125, 165, f) + 0.14 * ease(195, 240, f);
+    let dx = portrait ? Math.min(0, Math.max(W - dw, W / 2 - poi * dw)) : (W - dw) * 0.5;
+    dx += pmx * 14; const dy = (H - dh) * 0.5 + pmy * 10;
+    ctx.drawImage(im, dx, dy, dw, dh);
+  }
+
+  /* ---------- scroll mapping ---------- */
+  const film = document.getElementById('film');
+  const chaps = [...document.querySelectorAll('.chap')];
+  const railItems = [...document.querySelectorAll('#rail span')];
+  const tnum = document.getElementById('tnum'), tbar = document.getElementById('tbar');
+  const flash = document.getElementById('flash'), hint = document.getElementById('hint'), nav = document.getElementById('nav');
+
+  function progress() {
+    const r = film.getBoundingClientRect();
+    const total = film.offsetHeight - stableH;
+    return Math.min(1, Math.max(0, -r.top / total));
+  }
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  function frameFor(p) { return p * (FRAMES - 1); }   // purely scroll-driven, monotonic
+
+  function chapters(p) {
+    let activeK = 0;
+    chaps.forEach((c, k) => {
+      const a = +c.dataset.in, b = +c.dataset.out, fade = 0.035;
+      const o = Math.min(smooth(a - fade, a + fade, p), 1 - smooth(b - fade, b + fade, p));
+      const y = (1 - o) * 40 * (p < a ? 1 : -1);
+      c.style.opacity = o;
+      c.style.transform = innerWidth > 820 ? `translateY(calc(-50% + ${y}px))` : `translateY(${y}px)`;
+      c.classList.toggle('on', o > 0.5);
+      if (o > 0.5) activeK = k;
+    });
+    railItems.forEach((r, k) => r.classList.toggle('on', k === activeK));
+    // temperature counter 105 -> 220 inside chapter 1
+    const tp = smooth(0.14, 0.33, p);
+    tnum.textContent = Math.round(105 + tp * 115);
+    tbar.style.width = (tp * 100) + '%';
+    // explosion flash ~ frames 268-292
+    const fr = p * (FRAMES - 1);
+    flash.style.opacity = Math.max(0, 1 - Math.abs(fr - 278) / 22) * 0.9;
+    // ember energy by section
+    energy = 0.25 + smooth(0.05, 0.3, p) * 0.35 - smooth(0.4, 0.5, p) * 0.3 + smooth(0.7, 0.8, p) * 0.9;
+    hint.style.opacity = p < 0.02 ? 1 : 0;
+  }
+
+  /* ---------- embers (code, sharp at any resolution) ---------- */
+  const P = [];
+  function spawn(burst) {
+    const fromRight = Math.random() < 0.75;
+    P.push({
+      x: (fromRight ? 0.45 + Math.random() * 0.5 : Math.random()) * W,
+      y: burst ? H * (0.35 + Math.random() * 0.3) : H + 10,
+      vx: (Math.random() - 0.5) * (burst ? 6 : 0.5),
+      vy: -(0.4 + Math.random() * (burst ? 5 : 1.6)),
+      r: 0.6 + Math.random() * 2.2,
+      life: 0, max: 120 + Math.random() * 200,
+      tw: Math.random() * 6.28
+    });
+  }
+  let lastBurst = 0;
+  function embers(p) {
+    ex.clearRect(0, 0, W, H);
+    const rate = energy * (W / 900);
+    for (let i = 0; i < rate * 2; i++) if (Math.random() < 0.5) spawn(false);
+    const fr = p * (FRAMES - 1);
+    if (fr > 266 && fr < 292 && performance.now() - lastBurst > 60) { for (let i = 0; i < 18; i++) spawn(true); lastBurst = performance.now(); }
+    for (let i = P.length - 1; i >= 0; i--) {
+      const e = P[i]; e.life++;
+      e.vx += (Math.random() - 0.5) * 0.08; e.vy *= 0.995; e.vx *= 0.99;
+      e.x += e.vx; e.y += e.vy - 0.15;
+      const k = 1 - e.life / e.max;
+      if (k <= 0 || e.y < -20) { P.splice(i, 1); continue; }
+      const a = k * (0.55 + 0.45 * Math.sin(e.tw + e.life * 0.2));
+      const g = ex.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 4);
+      g.addColorStop(0, `rgba(255,236,190,${a})`);
+      g.addColorStop(0.3, `rgba(255,140,40,${a * 0.8})`);
+      g.addColorStop(1, 'rgba(255,60,10,0)');
+      ex.fillStyle = g; ex.beginPath(); ex.arc(e.x, e.y, e.r * 4, 0, 6.283); ex.fill();
+    }
+    if (P.length > 600) P.splice(0, P.length - 600);
+  }
+
+  addEventListener('pointermove', e => { mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2; });
+
+  function tick(now) {
+    const p = progress();
+    const target = frameFor(p);
+    cur += (target - cur) * 0.18;              // inertia = smooth scrubbing
+    pmx += (mx - pmx) * 0.05; pmy += (my - pmy) * 0.05;
+    const f = Math.round(Math.min(FRAMES - 1, Math.max(0, cur)));
+    draw(f);
+    chapters(p);
+    embers(p);
+    nav.classList.toggle('solid', film.getBoundingClientRect().bottom < innerHeight * 0.9);
+    requestAnimationFrame(tick);
+  }
+
+  function start() {
+    document.getElementById('loader').classList.add('done');
+    t0 = performance.now();
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- menu cards: tilt + glare + basket ---------- */
+  const basket = []; const bEl = document.getElementById('basket');
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = `perspective(900px) rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 10}deg)`;
+      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+    });
+    c.addEventListener('pointerleave', () => c.style.transform = '');
+    c.addEventListener('click', () => {
+      const sauces = [...document.querySelectorAll('.chip.on')].map(s => s.textContent.replace(' 🔥', ''));
+      basket.push({ n: c.dataset.name, p: +c.dataset.price, s: sauces });
+      const sum = basket.reduce((a, b) => a + b.p, 0);
+      bEl.innerHTML = `V košíku: <b>${basket.length}×</b> · naposledy ${c.dataset.name} (${sauces.join(', ') || 'bez omáčky'}) · celkem <b>${sum} Kč</b>`;
+      const add = c.querySelector('.add'); add.animate([{ transform: 'scale(1.5) rotate(90deg)' }, { transform: 'scale(1) rotate(90deg)' }], { duration: 400, easing: 'ease-out' });
+    });
+  });
+  document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => ch.classList.toggle('on')));
+
+  /* ---------- reveal + counters ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    e.target.querySelectorAll('[data-to]').forEach(n => {
+      const to = +n.dataset.to, t = performance.now();
+      const step = now => { const k = Math.min(1, (now - t) / 1800), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+        n.textContent = v.toLocaleString('cs-CZ'); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }), { threshold: 0.25 });
+  document.querySelectorAll('.reveal,.stat').forEach(el => io.observe(el));
+  document.querySelectorAll('.card').forEach((el, i) => { el.style.transitionDelay = (i * 0.1) + 's'; io.observe(el); });
+
+  /* ---------- open / closed ---------- */
+  const d = new Date(), h = d.getHours() + d.getMinutes() / 60, wd = d.getDay();
+  let open = wd === 0 ? h >= 12 && h < 22 : (wd === 5 || wd === 6) ? (h >= 11 || h < 3) : h >= 11 && h < 23;
+  if (wd === 6 && h < 3) open = true;
+  if (!open) { const o = document.getElementById('open'); o.innerHTML = '<i style="background:#e2361b;box-shadow:0 0 10px #e2361b"></i>Teď zavřeno'; o.style.color = '#f19a8a'; }
+})();
+</script>
+</body>
+</html>
